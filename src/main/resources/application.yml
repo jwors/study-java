@@ -1,0 +1,162 @@
+# ========================================
+# Spring Boot 配置文件详解
+# ========================================
+#
+# 【这是什么？】
+# application.yml 是Spring Boot的主配置文件
+# 用于配置：端口、数据库、日志等
+#
+# 【YAML格式】
+# YAML是一种配置文件格式，比properties更清晰
+# 特点：
+# - 用缩进表示层级（空格，不用Tab）
+# - key: value 格式
+# - 支持列表、嵌套
+#
+# 【运行逻辑】
+# 1. Spring Boot启动
+# 2. 自动加载application.yml
+# 3. 解析配置项
+# 4. 根据配置初始化组件（数据库连接池、服务器等）
+#
+# ========================================
+
+# ----------------------------------------
+# 服务器配置
+# ----------------------------------------
+server:
+  # port: 服务监听端口
+  # 8080是默认端口
+  # 访问地址：http://localhost:8080
+  # 可以改成其他端口（如80、8081）
+  port: 8080
+
+# ----------------------------------------
+# Spring框架配置
+# ----------------------------------------
+spring:
+  # application.name: 应用名称
+  # 用于日志、监控识别
+  application:
+    name: admin-system
+
+  # ----------------------------------------
+  # 数据库连接配置
+  # ----------------------------------------
+  datasource:
+    # driver-class-name: 数据库驱动类
+    # MySQL 8.x 使用 com.mysql.cj.jdbc.Driver
+    # （旧版本是 com.mysql.jdbc.Driver，已弃用）
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # url: 数据库连接地址
+    # 格式：jdbc:mysql://主机:端口/数据库?参数
+    #
+    # 参数说明：
+    # - useUnicode=true        使用Unicode编码（支持中文）
+    # - characterEncoding=utf8 字符编码UTF-8
+    # - useSSL=false           不使用SSL（开发环境）
+    # - serverTimezone=Asia/Shanghai 时区（中国时区）
+    # - allowPublicKeyRetrieval=true 允许获取公钥（MySQL 8需要）
+    #
+    # 【运行逻辑】
+    # Spring创建连接池时，用这个URL连接数据库
+    url: jdbc:mysql://localhost:3306/admin_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+
+    # username: 数据库用户名
+    # 默认是root（MySQL管理员）
+    # 请改成你的MySQL用户名
+    username: root
+
+    # password: 数据库密码
+    # 请改成你的MySQL密码！
+    # 【重要】生产环境不要写明文密码！
+    # 应该用环境变量或加密配置
+    password: root
+
+# ----------------------------------------
+# MyBatis-Plus 配置
+# ----------------------------------------
+mybatis-plus:
+  # configuration: MyBatis运行配置
+  configuration:
+    # log-impl: 日志实现
+    # StdOutImpl = 打印SQL到控制台
+    #
+    # 【学习阶段开启】
+    # 可以在控制台看到执行的SQL语句
+    # 方便学习和调试
+    #
+    # 【生产环境关闭】
+    # 改成 Slf4jImpl 或不打印
+    # 避免日志过多影响性能
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+    # map-underscore-to-camel-case: 下划线转驼峰
+    # true = 自动转换
+    #
+    # 【作用】
+    # 数据库列名：user_name → Java属性：userName
+    # 数据库列名：create_time → Java属性：createTime
+    #
+    # 【运行逻辑】
+    # 查询SQL结果 → ResultSet
+    # 列名user_name → 自动映射到属性userName
+    # 不用手动写映射关系
+    map-underscore-to-camel-case: true
+
+  # global-config: 全局配置
+  global-config:
+    # db-config: 数据库配置
+    db-config:
+      # id-type: 主键类型
+      # AUTO = 自增（依赖数据库AUTO_INCREMENT）
+      #
+      # 【其他选项】
+      # ASSIGN_ID  = 雪花算法生成Long型ID（推荐分布式）
+      # ASSIGN_UUID = UUID
+      # INPUT      = 手动输入
+      id-type: auto
+
+      # 逻辑删除配置（可选）
+      # 【什么是逻辑删除？】
+      # 不真删除记录，只是标记"已删除"
+      # 数据库保留记录，但查询时过滤掉
+      #
+      # 【好处】
+      # - 数据可恢复
+      # - 保留历史记录
+      # - 外键关系不会断
+      #
+      # 【字段】deleted
+      # 0 = 未删除
+      # 1 = 已删除
+      logic-delete-field: deleted
+      logic-delete-value: 1      # 已删除的值
+      logic-not-delete-value: 0  # 未删除的值
+
+# ----------------------------------------
+# 日志配置
+# ----------------------------------------
+logging:
+  # level: 日志级别配置
+  level:
+    # com.example.admin: 包路径
+    # debug: 日志级别
+    #
+    # 【日志级别】（从低到高）
+    # trace  - 最详细，跟踪信息
+    # debug  - 调试信息（学习阶段用）
+    # info   - 一般信息（生产环境）
+    # warn   - 警告信息
+    # error  - 错误信息
+    #
+    # 【运行逻辑】
+    # 只有大于等于设置的级别才会打印
+    # debug级别：会打印debug、info、warn、error
+    # info级别：只打印info、warn、error（不打印debug）
+    com.example.admin: debug
+
+# ========================================
+# 配置文件结束
+# ========================================

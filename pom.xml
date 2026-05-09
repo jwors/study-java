@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ========================================
+     Maven 项目配置文件详解
+     ========================================
+
+     【这是什么？】
+     pom.xml 是Maven项目的核心配置文件
+     POM = Project Object Model（项目对象模型）
+
+     【Maven的作用】
+     1. 管理依赖（自动下载jar包）
+     2. 构建项目（编译、打包）
+     3. 统一项目结构
+
+     【运行逻辑】
+     1. IDEA打开项目，读取pom.xml
+     2. Maven解析依赖配置
+     3. 从中央仓库下载jar包到本地
+     4. 把jar包添加到项目classpath
+     5. 项目可以使用这些库
+
+     ======================================== -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- modelVersion: POM模型版本 -->
+    <!-- 固定为4.0.0，Maven 2/3都用这个版本 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ----------------------------------------
+         项目基本信息
+         ---------------------------------------- -->
+
+    <!-- groupId: 组织/公司标识 -->
+    <!-- 通常是公司域名反转：com.example -->
+    <!-- 用于区分不同组织的项目 -->
+    <groupId>com.example</groupId>
+
+    <!-- artifactId: 项目/模块名称 -->
+    <!-- 项目唯一标识，也是打包后的文件名 -->
+    <!-- 例如：admin-system.jar -->
+    <artifactId>admin-system</artifactId>
+
+    <!-- version: 项目版本号 -->
+    <!-- 格式：主版本.次版本.修订版本 -->
+    <!-- 1.0.0 = 第一个正式版本 -->
+    <!-- SNAPSHOT = 开发版本（不稳定） -->
+    <version>1.0.0</version>
+
+    <!-- packaging: 打包类型 -->
+    <!-- jar = 打包成jar文件（Java应用）
+         war = 打包成war文件（Web应用，部署到Tomcat）
+         pom = 父项目，不打包 -->
+    <packaging>jar</packaging>
+
+    <!-- name: 项目显示名称 -->
+    <!-- 用于文档和IDEA显示 -->
+    <name>admin-system</name>
+
+    <!-- description: 项目描述 -->
+    <description>后台管理系统学习项目</description>
+
+    <!-- ----------------------------------------
+         继承Spring Boot父项目
+         ---------------------------------------- -->
+
+    <!-- parent: 父项目配置 -->
+    <!-- 【为什么要继承？】
+         Spring Boot父项目已经配置好了：
+         - 依赖版本（不用一个个查版本号）
+         - 编译配置
+         - 插件配置
+
+         继承后，直接用，不用重复配置 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>  <!-- Spring Boot版本 -->
+        <relativePath/>  <!-- 空值：从仓库查找，不在本地查找 -->
+    </parent>
+
+    <!-- ----------------------------------------
+         自定义属性
+         ---------------------------------------- -->
+
+    <!-- properties: 属性定义 -->
+    <!-- 定义变量，在其他地方用${变量名}引用 -->
+    <!-- 类似编程中的变量定义 -->
+    <properties>
+        <!-- java.version: Java版本 -->
+        <!-- IDEA编译时用这个版本 -->
+        <!-- 17是LTS版本（长期支持），稳定 -->
+        <java.version>17</java.version>
+
+        <!-- 自定义依赖版本 -->
+        <!-- MyBatis-Plus版本变量 -->
+        <!-- 后面用${mybatis-plus.version}引用 -->
+        <mybatis-plus.version>3.5.5</mybatis-plus.version>
+    </properties>
+
+    <!-- ----------------------------------------
+         依赖配置
+         ---------------------------------------- -->
+
+    <!-- dependencies: 依赖列表 -->
+    <!-- 这里列出项目需要的所有jar包 -->
+    <!-- Maven会自动下载 -->
+    <dependencies>
+
+        <!-- ========================================
+             Spring Boot Web模块
+             ======================================== -->
+
+        <!-- spring-boot-starter-web: Web开发模块 -->
+        <!-- 【包含什么？】
+             - Spring MVC（Web框架）
+             - Tomcat（内嵌服务器）
+             - Jackson（JSON处理）
+             - Spring Boot Web自动配置
+
+             【运行逻辑】
+             1. Maven下载这个starter
+             2. Starter自动引入所有相关依赖
+             3. Spring Boot自动配置Web功能
+             4. 启动内嵌Tomcat服务器 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- 没写version，继承父项目的版本 -->
+        </dependency>
+
+        <!-- ========================================
+             MyBatis-Plus 模块
+             ======================================== -->
+
+        <!-- MyBatis-Plus: ORM框架 -->
+        <!-- 【是什么？】
+             ORM = Object Relational Mapping（对象关系映射）
+             把Java对象映射到数据库表
+
+             【作用】
+             - 不用手写SQL
+             - 自动CRUD
+             - 条件构造器
+             - 分页插件 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>  <!-- MyBatis-Plus组织 -->
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>  <!-- Spring Boot 3专用版本 -->
+            <version>${mybatis-plus.version}</version>  <!-- 用上面定义的属性 -->
+        </dependency>
+
+        <!-- ========================================
+             MySQL驱动
+             ======================================== -->
+
+        <!-- MySQL Connector: MySQL数据库驱动 -->
+        <!-- 【作用】
+             Java程序连接MySQL数据库需要驱动
+             类似各种数据库的"翻译器"
+
+             【运行逻辑】
+             1. Spring Boot配置数据源
+             2. 加载MySQL驱动
+             3. 用驱动连接MySQL数据库 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>  <!-- MySQL 8.x驱动名称 -->
+            <!-- runtime: 运行时依赖 -->
+            <!-- 编译时不需要，运行时才加载 -->
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ========================================
+             参数校验模块
+             ======================================== -->
+
+        <!-- spring-boot-starter-validation: 参数校验 -->
+        <!-- 【作用】
+             校验请求参数，例如：
+             - @NotNull: 不能为空
+             - @Email: 必须是邮箱格式
+             - @Size(min=1,max=50): 长度限制
+
+             【运行逻辑】
+             Controller接收参数时自动校验
+             不合法参数直接报错，不用写校验代码 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ========================================
+             Lombok 工具
+             ======================================== -->
+
+        <!-- Lombok: 简化代码工具 -->
+        <!-- 【作用】
+             自动生成getter/setter/toString等
+             用注解代替手写代码
+
+             【运行逻辑】
+             1. IDEA安装Lombok插件
+             2. 编译时，Lombok自动生成方法代码
+             3. 源码中看不到，但可以用 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <!-- optional: 可选依赖 -->
+            <!-- true = 这个依赖不会传递给依赖此项目的其他项目 -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ========================================
+             测试模块
+             ======================================== -->
+
+        <!-- spring-boot-starter-test: 测试框架 -->
+        <!-- 【包含什么？】
+             - JUnit 5（单元测试）
+             - Mockito（模拟对象）
+             - Spring Test（Spring测试支持） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <!-- test: 测试范围依赖 -->
+            <!-- 只在测试代码中使用，不打包到最终jar -->
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ----------------------------------------
+         构建配置
+         ---------------------------------------- -->
+
+    <!-- build: 构建配置 -->
+    <!-- 定义如何编译、打包项目 -->
+    <build>
+
+        <!-- plugins: 构建插件 -->
+        <plugins>
+
+            <!-- spring-boot-maven-plugin: Spring Boot打包插件 -->
+            <!-- 【作用】
+                 把项目打包成可执行的jar
+
+                 【运行逻辑】
+                 1. 执行 mvn package
+                 2. 插件把所有依赖打包到一个jar
+                 3. jar包含内嵌Tomcat
+                 4. 可以直接运行：java -jar xxx.jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <!-- configuration: 插件配置 -->
+                <configuration>
+
+                    <!-- excludes: 排除某些依赖 -->
+                    <!-- Lombok只在编译时用，不打包到jar -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
