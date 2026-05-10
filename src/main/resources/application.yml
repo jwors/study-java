@@ -72,7 +72,7 @@ spring:
     # 请改成你的MySQL密码！
     # 【重要】生产环境不要写明文密码！
     # 应该用环境变量或加密配置
-    password: root
+    password: admin
 
 # ----------------------------------------
 # MyBatis-Plus 配置
