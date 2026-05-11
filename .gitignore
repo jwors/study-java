@@ -1,0 +1,13 @@
+# IDE配置文件（不需要提交）
+.idea/
+java-storage/
+
+# Maven构建输出
+target/
+
+# 日志文件
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
